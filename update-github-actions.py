@@ -30,10 +30,17 @@ def _get_last_release(action):
 
 
 def _get_tag_commit_hash(repo, tag):
-    sha = subprocess.run([
+    data = json.loads(subprocess.run([
         'gh', 'api', f'repos/{repo}/git/refs/tags/{tag}',
-        '--jq', '.object.sha',
-    ], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+        '--jq', '.object',
+    ], check=True, stdout=subprocess.PIPE, text=True).stdout)
+    sha = data['sha']
+    if data['type'] == 'tag':
+        data = json.loads(subprocess.run([
+            'gh', 'api', f'repos/{repo}/git/tags/{sha}',
+            '--jq', '.object',
+        ], check=True, stdout=subprocess.PIPE, text=True).stdout)
+        sha = data['sha']
     return sha
 
 
