@@ -67,7 +67,7 @@ def main():
         print(f'{m.group(0)} → {sub}')
         return sub
 
-    src = re.sub(r'uses:\s+(\S+)@\w+(\s+#\s+v[\.0-9]+)?', repl, src)
+    src = re.sub(r'uses:\s+(\S+)@\w+(\s+#\s+v\S+)?', repl, src)
 
     with open(sys.argv[1], 'w') as f:
         f.write(src)
